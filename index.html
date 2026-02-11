@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VanBerto's Beach House – Guia de Peniche</title>
+
+  <meta name="theme-color" content="#050b24" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <!-- Selector de idioma -->
+    <div class="lang-switcher">
+      <button id="btn-pt" class="lang-btn active" data-lang="pt">PT</button>
+      <button id="btn-en" class="lang-btn" data-lang="en">EN</button>
+      <button id="btn-es" class="lang-btn" data-lang="es">ES</button>
+      <button id="btn-fr" class="lang-btn" data-lang="fr">FR</button>
+    </div>
+
+    <div class="header-inner">
+      <img src="logo-vanbertos.png" alt="Logótipo VanBerto's Beach House" class="logo-img" />
+
+      <div class="brand-block">
+        <div class="brand-title" id="brand-title">
+          Peniche – "Capital da Onda e do Surf"
+        </div>
+        <div class="brand-subtitle" id="brand-tagline">
+          Guia digital para hóspedes do VanBerto's Beach House
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <h1 id="main-heading">Dicas para aproveitar Peniche</h1>
+      <p class="subtitle" id="subtitle">
+        Escolhe uma categoria, pesquisa por palavra-chave ou abre um local para ver mais detalhes e o percurso no Google Maps.
+      </p>
+    </section>
+
+    <!-- Barra de pesquisa -->
+    <section class="search-row">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="🔍 Procurar por praia, restaurante, pizza, sushi..."
+        aria-label="Pesquisar locais"
+      />
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters">
+      <button class="filter-btn active" data-category="tudo" id="btn-cat-main">Menus principais</button>
+      <button class="filter-btn" data-category="favoritos" id="btn-cat-favs">⭐ Favoritos</button>
+      <button class="filter-btn" data-category="Praias" id="btn-cat-praias">Praias</button>
+      <button class="filter-btn" data-category="Locais" id="btn-cat-locais">Locais de interesse</button>
+      <button class="filter-btn" data-category="Supermercados" id="btn-cat-super">Supermercados</button>
+      <button class="filter-btn" data-category="Restaurantes" id="btn-cat-rest">Restaurantes</button>
+      <button class="filter-btn" data-category="Churrasqueiras" id="btn-cat-churras">Churrasqueiras</button>
+      <button class="filter-btn" data-category="Bares" id="btn-cat-bares">Bares</button>
+      <button class="filter-btn" data-category="Eventos" id="btn-cat-eventos">📅 Eventos</button>
+      <button class="filter-btn" data-category="FastFood" id="btn-cat-fast">Fast-Food</button>
+    </section>
+
+    <!-- Botão mapa geral -->
+    <section class="map-all-wrapper">
+      <button class="map-all-btn" id="btn-map-all">
+        🗺️ Ver todas as localizações no mapa
+      </button>
+      <button class="share-favs-btn" id="btn-share-favs">
+        🔗 Partilhar favoritos (QR)
+      </button>
+    </section>
+
+    <!-- Cards -->
+    <section id="cards-container" class="cards" aria-live="polite"></section>
+  </main>
+
+  <!-- Voltar ao topo -->
+  <button id="scroll-top" class="scroll-top" aria-label="Voltar ao topo">⬆️</button>
+
+
+  <!-- Modal de detalhes -->
+  <div id="detail-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close-btn" aria-label="Fechar">✕</button>
+
+      <img id="modal-photo" class="modal-photo" alt="" loading="lazy" hidden / referrerpolicy="no-referrer">
+
+      <div class="modal-header">
+        <h2 id="modal-title">Nome do local</h2>
+        <button id="fav-toggle" class="fav-toggle" aria-label="Adicionar aos favoritos">☆</button>
+      </div>
+      <p class="modal-category" id="modal-category"></p>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="info" id="tab-info">ℹ️ Info</button>
+        <button class="tab-btn" data-tab="event" id="tab-event">📅 Evento</button>
+        <button class="tab-btn" data-tab="map" id="tab-map">🗺️ Mapa</button>
+      </div>
+
+      <div class="modal-content">
+        <div class="tab-panel active" id="panel-info">
+          <p id="modal-desc"></p>
+          <div class="quick-actions" id="modal-actions" hidden>
+            <button id="btn-call" class="primary-btn">📞 Ligar</button>
+            <button id="btn-whatsapp" class="ghost-btn">💬 WhatsApp</button>
+          </div>
+        </div>
+
+       
+
+        
+        <div class="tab-panel" id="panel-event">
+          <div class="event-box">
+            <p class="event-date" id="event-date"></p>
+            <p class="event-meta" id="event-meta"></p>
+            <div class="event-actions">
+              <button id="event-add-calendar" class="primary-btn">📅 Adicionar ao calendário</button>
+              <button id="event-copy" class="ghost-btn">📋 Copiar detalhes</button>
+            </div>
+            <p class="event-note" id="event-note"></p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-map">
+          <div class="map-preview">
+            <iframe id="modal-map-iframe" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <p id="modal-map-text"></p>
+          <button id="modal-open-maps" class="primary-btn">
+            📍 Abrir no Google Maps
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal QR Favoritos -->
+  <div id="qr-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="qr-close-btn" aria-label="Fechar">✕</button>
+
+      <div class="modal-header">
+        <h2 id="qr-title">Partilhar favoritos</h2>
+      </div>
+
+      <div class="modal-content">
+        <p id="qr-text" class="qr-text"></p>
+        <div class="qr-wrap">
+          <canvas id="qr-canvas" width="220" height="220" aria-label="QR code"></canvas>
+        </div>
+        <div class="qr-actions">
+          <button id="qr-copy" class="primary-btn">📋 Copiar link</button>
+          <button id="qr-clear" class="ghost-btn">🗑️ Limpar favoritos</button>
+        </div>
+        <p class="qr-hint" id="qr-hint"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contacto e rodapé -->
+  <div class="contact-bottom">
+    <a href="tel:966944973" class="contact-btn" id="contact-btn">
+      📱 966 944 973
+    </a>
+  </div>
+
+  <footer>
+    <span id="footer-line1">📍 VanBerto's Beach House · Baleal · Peniche</span>
+    <span id="footer-line2">🌊 Guia rápido para aproveitares o melhor da tua estadia</span>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Registo do service worker para PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
